@@ -1,0 +1,29 @@
+{
+  "name": "@local/dsh-plugin-zlib",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Z-Library for DeepSeek Harness: the zlib MCP tools and the zlib, kindle and metadata skills.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

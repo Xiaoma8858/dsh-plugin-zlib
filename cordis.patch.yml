@@ -1,0 +1,25 @@
+# Z-Library for DeepSeek Harness.
+# - zlib-mcp: runs `zlib mcp` over stdio and registers its 15 tools as mcp__zlib__*.
+#   Portable defaults: resolve `zlib` from PATH, run in the user's Downloads folder
+#   (or home directory if Downloads is absent). Override with ZLIB_CLI_PATH / ZLIB_MCP_CWD.
+# - zlib-skills: registers the bundled zlib, kindle and metadata skills in the
+#   global skill layer so every agent preset can use them.
+- insert:
+    - id: zlib-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: zlib
+        transport: stdio
+        command: !!js process.env.ZLIB_CLI_PATH || 'zlib'
+        args: ['mcp']
+        cwd: !!js (() => { const fs = process.getBuiltinModule('node:fs'); const os = process.getBuiltinModule('node:os'); const path = process.getBuiltinModule('node:path'); if (process.env.ZLIB_MCP_CWD) return process.env.ZLIB_MCP_CWD; const downloads = path.join(os.homedir(), 'Downloads'); if (fs.existsSync(downloads)) return downloads; return os.homedir(); })()
+        failOnStartupError: true
+        startupTimeoutMs: 20000
+        toolCallTimeoutMs: 300000
+    - id: zlib-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: zlib-bundle
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/dsh-plugin-zlib/package.json')), 'skills')
+        watch: true

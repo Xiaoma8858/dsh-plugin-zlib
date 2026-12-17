@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Z-Library",
+    "description": "Search and download Z-Library books, browse saved books, recommendations and history, check quota, send to Kindle, import to WeRead, and fix local e-book metadata. Adds 15 zlib MCP tools (mcp__zlib__*) and the zlib, kindle and metadata skills; ask for a book search, download, send or metadata fix. Requires the zlib CLI and your own `zlib login` in a terminal; never send your password in chat. Downloads and edits write local files, Kindle sends email, WeRead import uploads a file, and metadata lookups send the title and authors to online catalogues. Turning the plugin off removes the tools and skills; the CLI, login and files stay."
+  }
+}

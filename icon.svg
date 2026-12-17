@@ -1,0 +1,12 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="zlib-book-cover" x1="9" y1="7" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF" />
+      <stop offset="1" stop-color="#3F77D8" />
+    </linearGradient>
+  </defs>
+  <path d="M11.5 7H25.5C26.88 7 28 8.12 28 9.5V26.5C28 27.88 26.88 29 25.5 29H11.5C10.12 29 9 27.88 9 26.5V9.5C9 8.12 10.12 7 11.5 7Z" fill="url(#zlib-book-cover)" />
+  <rect x="9" y="7" width="3.8" height="22" rx="1.9" fill="#2C5FC0" fill-opacity="0.55" />
+  <path d="M16.4 12.6H24.6L16.8 20.4H24.6" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M18 24.2H23" stroke="#CFE4FF" stroke-width="1.8" stroke-linecap="round" />
+</svg>
